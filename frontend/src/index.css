@@ -12,6 +12,7 @@
   --danger: #be123c;
   --danger-strong: #9f1239;
   --card-shadow: 0 20px 38px -24px rgb(14 46 41 / 0.45);
+  --card-shadow-hover: 0 30px 45px -26px rgb(14 46 41 / 0.52);
 }
 
 * {
@@ -63,6 +64,7 @@ body::after {
   width: min(960px, 100% - 2.2rem);
   margin: 0 auto;
   padding: 2.4rem 0 2.8rem;
+  animation: fade-up 0.5s ease both;
 }
 
 .site-header,
@@ -73,6 +75,7 @@ body::after {
   backdrop-filter: blur(6px);
   box-shadow: var(--card-shadow);
   animation: fade-up 0.55s ease-out both;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .site-header {
@@ -85,6 +88,10 @@ body::after {
   font-family: 'Sora', sans-serif;
   font-size: clamp(1.5rem, 2vw + 1rem, 2.1rem);
   letter-spacing: -0.02em;
+  background: linear-gradient(120deg, #0f172a 0%, #0f766e 62%, #0284c7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .status-text {
@@ -95,11 +102,20 @@ body::after {
 .health-pill {
   display: inline-flex;
   align-items: center;
+  gap: 0.45rem;
   border-radius: 999px;
   padding: 0.2rem 0.7rem;
   text-transform: capitalize;
   font-size: 0.88rem;
   font-weight: 700;
+}
+
+.health-pill::before {
+  content: '';
+  width: 0.48rem;
+  height: 0.48rem;
+  border-radius: 999px;
+  background: currentColor;
 }
 
 .health-pill.is-loading {
@@ -150,9 +166,19 @@ body::after {
   background: linear-gradient(145deg, #0f766e, #0b5f59);
 }
 
+.site-header:hover,
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--card-shadow-hover);
+}
+
 .page-content {
   display: grid;
   gap: 1rem;
+}
+
+.page-content > * {
+  animation: fade-up 0.6s ease both;
 }
 
 .card {
@@ -249,6 +275,13 @@ body::after {
   filter: brightness(1.03);
 }
 
+.item-form button:active,
+.delete-btn:active,
+.quick-links a:active,
+.nav-link:active {
+  transform: translateY(0);
+}
+
 .item-list {
   list-style: none;
   margin: 0;
@@ -267,6 +300,18 @@ body::after {
   gap: 0.7rem;
   background: linear-gradient(180deg, #ffffff, #f7fcf9);
   animation: fade-up 0.45s ease both;
+}
+
+.item-list li:nth-child(2) {
+  animation-delay: 0.03s;
+}
+
+.item-list li:nth-child(3) {
+  animation-delay: 0.06s;
+}
+
+.item-list li:nth-child(4) {
+  animation-delay: 0.09s;
 }
 
 .item-info {
@@ -307,6 +352,26 @@ body::after {
   width: fit-content;
 }
 
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid rgb(14 165 233 / 0.35);
+  outline-offset: 2px;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: #e7f1ed;
+}
+
+*::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: linear-gradient(var(--accent), #0d9488);
+}
+
 @keyframes fade-up {
   from {
     opacity: 0;
@@ -342,5 +407,15 @@ body::after {
   .item-list li {
     flex-direction: column;
     align-items: stretch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
   }
 }

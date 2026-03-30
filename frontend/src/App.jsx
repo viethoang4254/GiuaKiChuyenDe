@@ -6,18 +6,28 @@ import AboutPage from './pages/AboutPage';
 import ItemsPage from './pages/ItemsPage';
 
 function App() {
-  const [health, setHealth] = useState('dang kiem tra...');
+  const [health, setHealth] = useState('loading');
 
   const healthClass =
-    health === 'ok' ? 'is-ok' : health === 'khong kha dung' ? 'is-down' : 'is-loading';
+    health === 'ok' ? 'is-ok' : health === 'down' ? 'is-down' : 'is-loading';
+
+  const healthLabel =
+    health === 'ok'
+      ? 'Hoạt động'
+      : health === 'down'
+        ? 'Không khả dụng'
+        : health === 'unknown'
+          ? 'Không xác định'
+          : 'Đang kiểm tra...';
 
   useEffect(() => {
     async function checkHealth() {
       try {
         const response = await api.get('/health');
-        setHealth(response.data.status || 'khong xac dinh');
+        const status = String(response.data.status || '').toLowerCase();
+        setHealth(status === 'ok' ? 'ok' : 'unknown');
       } catch (_err) {
-        setHealth('khong kha dung');
+        setHealth('down');
       }
     }
 
@@ -27,25 +37,25 @@ function App() {
   return (
     <div className="layout">
       <header className="site-header">
-        <h1 className="site-title">Du an DevOps mini</h1>
+        <h1 className="site-title">Dự án DevOps mini</h1>
         <p className="status-text">
-          Trang thai backend: <strong className={`health-pill ${healthClass}`}>{health}</strong>
+          Trạng thái backend: <strong className={`health-pill ${healthClass}`}>{healthLabel}</strong>
         </p>
         <nav className="main-nav">
           <NavLink to="/" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
-            Home
+            Trang chủ
           </NavLink>
           <NavLink
             to="/about"
             className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
           >
-            About
+            Giới thiệu
           </NavLink>
           <NavLink
             to="/items"
             className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
           >
-            Item
+            Danh sách
           </NavLink>
         </nav>
       </header>

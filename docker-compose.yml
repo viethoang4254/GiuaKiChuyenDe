@@ -1,76 +1,28 @@
+version: "3.8"
+
 services:
+  backend:
+    build: ./backend
+    container_name: backend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - db
+
+  frontend:
+    build: ./frontend
+    container_name: frontend
+    ports:
+      - "5173:5173"
+
   db:
-    image: mysql:8.4
-    container_name: devops-db
-    restart: unless-stopped
+    image: mysql:8
+    container_name: mysql_db
+    restart: always
     environment:
-      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
-      MYSQL_DATABASE: ${DB_NAME}
-      MYSQL_USER: ${DB_USER}
-      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: 123456
+      MYSQL_DATABASE: mydb
     ports:
       - "3306:3306"
     volumes:
-      - db_data:/var/lib/mysql
-      - ./database/init:/docker-entrypoint-initdb.d
-    healthcheck:
-      test:
-        [
-          "CMD",
-          "mysqladmin",
-          "ping",
-          "-h",
-          "127.0.0.1",
-          "-u",
-          "${DB_USER}",
-          "-p${DB_PASSWORD}",
-        ]
-      interval: 5s
-      timeout: 5s
-      retries: 15
-      start_period: 15s
-
-  backend:
-    build:
-      context: ./backend
-    container_name: devops-backend
-    restart: unless-stopped
-    depends_on:
-      db:
-        condition: service_healthy
-    environment:
-      PORT: ${PORT}
-      APP_NAME: ${APP_NAME}
-      DB_HOST: db
-      DB_USER: ${DB_USER}
-      DB_PASSWORD: ${DB_PASSWORD}
-      DB_NAME: ${DB_NAME}
-      DB_MAX_RETRIES: ${DB_MAX_RETRIES}
-      DB_RETRY_DELAY_MS: ${DB_RETRY_DELAY_MS}
-      STUDENT_NAME: ${STUDENT_NAME}
-      STUDENT_ID: ${STUDENT_ID}
-      STUDENT_CLASS: ${STUDENT_CLASS}
-    ports:
-      - "5000:5000"
-    healthcheck:
-      test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:5000/health"]
-      interval: 10s
-      timeout: 5s
-      retries: 10
-      start_period: 10s
-
-  frontend:
-    build:
-      context: ./frontend
-    container_name: devops-frontend
-    restart: unless-stopped
-    depends_on:
-      backend:
-        condition: service_healthy
-    environment:
-      VITE_API_BASE_URL: ${VITE_API_BASE_URL}
-    ports:
-      - "3000:3000"
-
-volumes:
-  db_data:
+      - ./database:/docker-entrypoint-initdb.d # 🔥 QUAN TRỌNG

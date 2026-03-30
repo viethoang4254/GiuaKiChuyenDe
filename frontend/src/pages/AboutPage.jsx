@@ -11,7 +11,7 @@ function AboutPage() {
         const response = await api.get('/about');
         setAbout(response.data);
       } catch (_err) {
-        setError('Khong the tai thong tin gioi thieu.');
+        setError('Không thể tải thông tin giới thiệu.');
       }
     }
 
@@ -29,25 +29,25 @@ function AboutPage() {
   if (!about) {
     return (
       <section className="card">
-        <p className="muted">Dang tai du lieu gioi thieu...</p>
+        <p className="muted">Đang tải dữ liệu giới thiệu...</p>
       </section>
     );
   }
 
   return (
     <section className="card">
-      <h2 className="section-title">Thong tin sinh vien</h2>
+      <h2 className="section-title">Thông tin sinh viên</h2>
       <p className="info-row">
-        <strong>Ho ten:</strong> {about.name}
+        <strong>Họ tên:</strong> {about.name}
       </p>
       <p className="info-row">
-        <strong>Ma so sinh vien:</strong> {about.studentId}
+        <strong>Mã số sinh viên:</strong> {about.studentId}
       </p>
       <p className="info-row">
-        <strong>Lop:</strong> {about.className}
+        <strong>Lớp:</strong> {about.className}
       </p>
       <p className="info-row">
-        <strong>Ung dung:</strong> {about.appName}
+        <strong>Ứng dụng:</strong> {about.appName}
       </p>
     </section>
   );
